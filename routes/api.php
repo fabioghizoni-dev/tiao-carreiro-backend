@@ -44,7 +44,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('expenses', ExpenseController::class);
 
     // Rotas administrativas
-    Route::prefix('admin')->group(function () {
+    Route::prefix('admin')->middleware('is_admin')->group(function () {
         // Gerenciamento de músicas
         Route::post('musics', [MusicController::class, 'store']);
         Route::put('musics/{music}', [MusicController::class, 'update']);

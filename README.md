@@ -1,16 +1,16 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/seu-usuario/tiao-carreiro-frontend/main/public/favicon.ico" alt="Tião Carreiro & Pardinho Logo" width="60" height="60">
+  <img src="https://raw.githubusercontent.com/fabioghizoni-dev/tiao-carreiro-frontend/main/public/favicon.ico" alt="Tião Carreiro & Pardinho Logo" width="60" height="60">
 
-  # 🎵 Tião Carreiro & Pardinho - Backend API v2.0
+# 🎵 Tião Carreiro & Pardinho - Backend API v2.0
 
-  *API RESTful Laravel independente para gerenciamento do ranking musical*
+_API RESTful Laravel independente para gerenciamento do ranking musical_
 
-  ![Laravel](https://img.shields.io/badge/Laravel-11-red.svg)
-  ![PHP](https://img.shields.io/badge/PHP-8.2-blue.svg)
-  ![SQLite](https://img.shields.io/badge/SQLite-Database-green.svg)
-  ![Docker](https://img.shields.io/badge/Docker-Ready-blue.svg)
+![Laravel](https://img.shields.io/badge/Laravel-11-red.svg)
+![PHP](https://img.shields.io/badge/PHP-8.2-blue.svg)
+![SQLite](https://img.shields.io/badge/SQLite-Database-green.svg)
+![Docker](https://img.shields.io/badge/Docker-Ready-blue.svg)
 
-  [📖 Visão Geral](#-visão-geral) • [🚀 Instalação](#-instalação) • [📚 API](#-api-endpoints) • [🛠️ Tecnologias](#-tecnologias-utilizadas) • [🧪 Testes](#-testes) • [📁 Estrutura](#-estrutura-do-projeto)
+[📖 Visão Geral](#-visão-geral) • [🚀 Instalação](#-instalação) • [📚 API](#-api-endpoints) • [🛠️ Tecnologias](#-tecnologias-utilizadas) • [🧪 Testes](#-testes) • [📁 Estrutura](#-estrutura-do-projeto)
 
 </div>
 
@@ -23,18 +23,21 @@ Esta é a **API RESTful independente** desenvolvida em **Laravel 11** para o pro
 ### ✨ Funcionalidades Principais
 
 #### 🌐 **Endpoints Públicos**
+
 - 📊 **Ranking de Músicas** - Top 5 + paginação inteligente
 - 🎯 **Sugestões de Músicas** - Sistema de sugestões via YouTube
 - 🔐 **Autenticação** - Login e registro de usuários
 - 📡 **Integração YouTube** - Extração automática de metadados
 
 #### 🔒 **Endpoints Administrativos**
+
 - ✏️ **CRUD Completo de Músicas** - Criar, editar, excluir músicas
 - ✅ **Gestão de Sugestões** - Aprovar/rejeitar sugestões de usuários
 - 👤 **Controle de Usuários** - Gerenciamento de administradores
 - 📈 **Relatórios** - Estatísticas e métricas
 
 ### 🏗️ **Arquitetura**
+
 - **MVC Pattern** com Controllers dedicados
 - **Eloquent ORM** para mapeamento objeto-relacional
 - **Laravel Sanctum** para autenticação stateless
@@ -88,11 +91,13 @@ php artisan serve --host=0.0.0.0 --port=8000
 ```
 
 ### 🌐 **Acesso à API**
-- **Local:** http://localhost:8000
-- **Docker:** http://localhost:8000
-- **Adminer (Banco):** http://localhost:8080
+
+- **Local:** <http://localhost:8000>
+- **Docker:** <http://localhost:8000>
+- **Adminer (Banco):** <http://localhost:8080>
 
 ### 👑 **Credenciais de Administrador**
+
 ```
 📧 Email: admin@example.com
 🔑 Senha: password
@@ -104,30 +109,31 @@ php artisan serve --host=0.0.0.0 --port=8000
 
 ### 🌐 **Endpoints Públicos**
 
-| Método | Endpoint | Descrição | Autenticação |
-|--------|----------|-----------|--------------|
-| `GET` | `/api/musics` | Lista Top 5 + músicas paginadas | ❌ Não |
-| `GET` | `/api/musics/{id}` | Detalhes de uma música específica | ❌ Não |
-| `POST` | `/api/suggestions` | Criar sugestão de música | ❌ Não |
-| `POST` | `/api/auth/login` | Autenticação de usuário | ❌ Não |
-| `POST` | `/api/auth/register` | Registro de novo usuário | ❌ Não |
+| Método | Endpoint             | Descrição                         | Autenticação |
+| ------ | -------------------- | --------------------------------- | ------------ |
+| `GET`  | `/api/musics`        | Lista Top 5 + músicas paginadas   | ❌ Não       |
+| `GET`  | `/api/musics/{id}`   | Detalhes de uma música específica | ❌ Não       |
+| `POST` | `/api/suggestions`   | Criar sugestão de música          | ❌ Não       |
+| `POST` | `/api/auth/login`    | Autenticação de usuário           | ❌ Não       |
+| `POST` | `/api/auth/register` | Registro de novo usuário          | ❌ Não       |
 
 ### 🔒 **Endpoints Administrativos**
 
-| Método | Endpoint | Descrição | Autenticação |
-|--------|----------|-----------|--------------|
-| `GET` | `/api/auth/me` | Dados do usuário autenticado | ✅ Sim |
-| `POST` | `/api/auth/logout` | Logout do usuário | ✅ Sim |
-| `GET` | `/api/admin/suggestions` | Listar todas as sugestões | ✅ Sim |
-| `PUT` | `/api/admin/suggestions/{id}/approve` | Aprovar sugestão | ✅ Sim |
-| `PUT` | `/api/admin/suggestions/{id}/reject` | Rejeitar sugestão | ✅ Sim |
-| `POST` | `/api/admin/musics` | Criar nova música | ✅ Sim |
-| `PUT` | `/api/admin/musics/{id}` | Atualizar música | ✅ Sim |
-| `DELETE` | `/api/admin/musics/{id}` | Remover música | ✅ Sim |
+| Método   | Endpoint                              | Descrição                    | Autenticação |
+| -------- | ------------------------------------- | ---------------------------- | ------------ |
+| `GET`    | `/api/auth/me`                        | Dados do usuário autenticado | ✅ Sim       |
+| `POST`   | `/api/auth/logout`                    | Logout do usuário            | ✅ Sim       |
+| `GET`    | `/api/admin/suggestions`              | Listar todas as sugestões    | ✅ Sim       |
+| `PUT`    | `/api/admin/suggestions/{id}/approve` | Aprovar sugestão             | ✅ Sim       |
+| `PUT`    | `/api/admin/suggestions/{id}/reject`  | Rejeitar sugestão            | ✅ Sim       |
+| `POST`   | `/api/admin/musics`                   | Criar nova música            | ✅ Sim       |
+| `PUT`    | `/api/admin/musics/{id}`              | Atualizar música             | ✅ Sim       |
+| `DELETE` | `/api/admin/musics/{id}`              | Remover música               | ✅ Sim       |
 
 ### 📝 **Exemplos de Uso**
 
 #### 🔐 **Autenticação**
+
 ```bash
 # Login
 curl -X POST http://localhost:8000/api/auth/login \
@@ -145,6 +151,7 @@ curl -X POST http://localhost:8000/api/auth/login \
 ```
 
 #### 📊 **Listar Músicas**
+
 ```bash
 # Com paginação
 curl -X GET "http://localhost:8000/api/musics?page=1&per_page=15"
@@ -166,6 +173,7 @@ curl -X GET "http://localhost:8000/api/musics?page=1&per_page=15"
 ```
 
 #### 🎯 **Criar Sugestão**
+
 ```bash
 curl -X POST http://localhost:8000/api/suggestions \
   -H "Content-Type: application/json" \
@@ -184,34 +192,40 @@ curl -X POST http://localhost:8000/api/suggestions \
 ## 🛠️ Tecnologias Utilizadas
 
 ### 🎯 **Core Framework**
+
 - ⚡ **Laravel 11** - Framework PHP moderno e robusto
 - 🐘 **PHP 8.2** - Linguagem de programação server-side
 - 📦 **Composer** - Gerenciador de dependências PHP
 
 ### 🗄️ **Banco de Dados**
+
 - 💾 **SQLite** - Banco de dados leve e eficiente
 - 🔄 **Eloquent ORM** - Mapeamento objeto-relacional
 - 🏗️ **Migrations** - Controle de versão do schema
 - 🌱 **Seeders** - População inicial do banco
 
 ### 🔐 **Autenticação e Segurança**
+
 - 🔑 **Laravel Sanctum** - Autenticação API stateless
 - 🛡️ **Middleware** - Controle de acesso às rotas
 - ✅ **Validação** - Sanitização e validação de dados
 - 🌐 **CORS** - Controle de acesso cross-origin
 
 ### 📡 **Integrações**
+
 - 🎵 **YouTube API** - Extração de metadados de vídeos
 - 🔗 **URL Validation** - Validação de URLs do YouTube
 - 📊 **Data Processing** - Processamento de dados externos
 
 ### 🧪 **Testes e Qualidade**
+
 - 🧪 **PHPUnit** - Framework de testes unitários
 - 📊 **Coverage Reports** - Relatórios de cobertura
 - 🔄 **Feature Tests** - Testes de funcionalidades
 - ⚡ **Unit Tests** - Testes unitários
 
 ### 🐳 **Containerização**
+
 - 🐳 **Docker** - Containerização da aplicação
 - 🐳 **Docker Compose** - Orquestração de serviços
 - 🌐 **Nginx** - Servidor web (produção)
@@ -274,6 +288,7 @@ tiao-carreiro-backend/
 ## 🧪 Testes
 
 ### 🏃‍♂️ **Executar Todos os Testes**
+
 ```bash
 # Com Docker
 docker-compose exec backend php artisan test
@@ -283,6 +298,7 @@ php artisan test
 ```
 
 ### 🎯 **Executar Testes Específicos**
+
 ```bash
 # Testar apenas controllers
 php artisan test --filter MusicControllerTest
@@ -295,6 +311,7 @@ php artisan test --filter AuthTest
 ```
 
 ### 📊 **Estrutura de Testes**
+
 ```bash
 tests/
 ├── Feature/                    # 🔄 Testes de funcionalidades
@@ -307,6 +324,7 @@ tests/
 ```
 
 ### 📈 **Cobertura de Testes**
+
 - ✅ **Controllers da API** - 100% cobertura
 - ✅ **Models e Regras de Negócio** - 95% cobertura
 - ✅ **Autenticação** - 100% cobertura
@@ -319,6 +337,7 @@ tests/
 ### 🛠️ **Configuração do Ambiente**
 
 1. **Clone e setup:**
+
 ```bash
 git clone https://github.com/seu-usuario/tiao-carreiro-backend.git
 cd tiao-carreiro-backend
@@ -328,18 +347,21 @@ php artisan key:generate
 ```
 
 2. **Configure o banco:**
+
 ```bash
 php artisan migrate
 php artisan db:seed
 ```
 
 3. **Configure YouTube API (opcional):**
+
 ```bash
 # Adicione no .env
 YOUTUBE_API_KEY=sua_chave_aqui
 ```
 
 4. **Execute em modo desenvolvimento:**
+
 ```bash
 php artisan serve --host=0.0.0.0 --port=8000
 ```
@@ -347,6 +369,7 @@ php artisan serve --host=0.0.0.0 --port=8000
 ### 🐛 **Troubleshooting**
 
 #### ❌ **Erro: "Database not found"**
+
 ```bash
 # Criar arquivo do banco
 touch database/database.sqlite
@@ -357,6 +380,7 @@ php artisan db:seed
 ```
 
 #### ❌ **Erro: "Class not found"**
+
 ```bash
 # Limpar cache do composer
 composer dump-autoload
@@ -368,6 +392,7 @@ php artisan route:clear
 ```
 
 #### ❌ **Erro: "Permission denied"**
+
 ```bash
 # Ajustar permissões
 chmod -R 755 storage/
@@ -375,6 +400,7 @@ chmod -R 755 bootstrap/cache/
 ```
 
 #### ❌ **Erro: "YouTube API key missing"**
+
 ```bash
 # Adicionar chave no .env
 echo "YOUTUBE_API_KEY=sua_chave_aqui" >> .env
@@ -386,6 +412,7 @@ php artisan config:cache
 ## 🔒 Segurança
 
 ### 🛡️ **Medidas Implementadas**
+
 - 🔐 **Laravel Sanctum** para autenticação stateless
 - ✅ **Validação rigorosa** de todos os inputs
 - 🌐 **CORS configurado** adequadamente
@@ -394,6 +421,7 @@ php artisan config:cache
 - 🔒 **Middleware de autenticação** em rotas protegidas
 
 ### 🔐 **Boas Práticas**
+
 - 📝 **Logs de segurança** para auditoria
 - 🔄 **Rotação automática de tokens**
 - 🚪 **Logout forçado** em sessões suspeitas
@@ -404,6 +432,7 @@ php artisan config:cache
 ## 📊 Monitoramento
 
 ### 📈 **Logs da Aplicação**
+
 ```bash
 # Ver logs em tempo real
 tail -f storage/logs/laravel.log
@@ -413,6 +442,7 @@ docker-compose exec backend tail -f storage/logs/laravel.log
 ```
 
 ### 📊 **Comandos Úteis**
+
 ```bash
 # Ver rotas registradas
 php artisan route:list
@@ -433,6 +463,7 @@ php artisan migrate:status
 ## 🔗 Integração com Frontend
 
 ### 🌐 **Configuração CORS**
+
 Para integrar com o frontend React, configure o CORS no `.env`:
 
 ```env
@@ -441,6 +472,7 @@ FRONTEND_URL=http://localhost:3000
 ```
 
 ### 📡 **Variáveis de Ambiente**
+
 ```env
 # Frontend
 FRONTEND_URL=http://localhost:3000
@@ -459,17 +491,23 @@ DB_DATABASE=/absolute/path/to/database/database.sqlite
 
 1. 🍴 **Fork** o projeto
 2. 🌿 **Crie uma branch** para sua feature:
+
    ```bash
    git checkout -b feature/nova-funcionalidade-api
    ```
+
 3. 💾 **Commit** suas mudanças:
+
    ```bash
    git commit -m 'Adiciona nova funcionalidade na API'
    ```
+
 4. 📤 **Push** para a branch:
+
    ```bash
    git push origin feature/nova-funcionalidade-api
    ```
+
 5. 🔄 **Abra um Pull Request**
 
 ---
@@ -482,7 +520,7 @@ Este projeto está sob a licença **MIT**.
 
 ## 📞 Suporte
 
-- 📧 **Email:** dev@tiao-carreiro.com.br
+- 📧 **Email:** <dev@tiao-carreiro.com.br>
 - 📚 **Documentação:** [API Docs](https://api.tiao-carreiro.com.br/docs)
 - 🐛 **Issues:** [GitHub Issues](https://github.com/seu-usuario/tiao-carreiro-backend/issues)
 

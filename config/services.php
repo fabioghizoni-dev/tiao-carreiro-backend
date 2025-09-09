@@ -31,4 +31,12 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'langfuse' => [
+        'host' => env('LANGFUSE_HOST', 'https://cloud.langfuse.com'),
+        'public_key' => env('LANGFUSE_PUBLIC_KEY'),
+        'secret_key' => env('LANGFUSE_SECRET_KEY'),
+        'release' => env('LANGFUSE_RELEASE', '1.0.0'),
+        'debug' => env('LANGFUSE_DEBUG', false),
+    ],
+
 ];
